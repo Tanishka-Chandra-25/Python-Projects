@@ -441,6 +441,18 @@ def view_bill():
         print("Total Fee:",b["Total Fee"])
         print("Payment Status:",b["Payment Status"])
 
+def search_bill():
+    b_id=int(input("Enter Bill ID:"))
+    found=False
+    for b in bills:
+        if b_id=b["Bill ID"]:
+            found=True
+            print("Bill found")
+            break
+            
+    if not found:
+        print("Bill does not exist")
+
 def billing_menu():
     while True:
         print("Billing Management")
@@ -458,7 +470,7 @@ def billing_menu():
         elif choice=="2":
             view_bill()
         elif choice=="3":
-            print("search_bill()")
+            search_bill()
         elif choice=="4":
             print("update_bill()")
         elif choice=="5":
