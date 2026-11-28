@@ -426,7 +426,20 @@ def add_bill():
     print("Bill added successfully")   
 
   
+def view_bill():
+    if not bills:
+        print("No bills found")
+        return
 
+    for b in bills:
+        print("Bill ID:",b["Bill ID"])
+        print("Patient ID:",b["Patient ID"])
+        print("Bill Date:",b["Bill Date"])
+        print("Consultation Fee:",b["Consultation Fee"])
+        print("Medicine Fee:",b["Medicine Fee"])
+        print("Other Charges:",b["Other Charges"])
+        print("Total Fee:",b["Total Fee"])
+        print("Payment Status:",b["Payment Status"])
 
 def billing_menu():
     while True:
@@ -443,7 +456,7 @@ def billing_menu():
         if choice=="1":
             add_bill()
         elif choice=="2":
-            print("view_bill()")
+            view_bill()
         elif choice=="3":
             print("search_bill()")
         elif choice=="4":
