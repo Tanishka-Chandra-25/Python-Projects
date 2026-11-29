@@ -453,6 +453,50 @@ def search_bill():
     if not found:
         print("Bill does not exist")
 
+
+def update_bill():
+    b_id=int(input("Enter Bill ID:"))
+    found=False
+
+    for b in bills:
+        if b_id==b["Bill ID"]:
+            found=True
+
+            print("What do you want to update?")
+            print("1. Bill Date")
+            print("2. Consultation Fee")
+            print("3. Medicine Fee")
+            print("4. Other Charges")
+            print("5. Payment Status")
+
+            choice=input("Enter your choice:")
+
+            if choice=="1":
+                b["Bill Date"]=input("Enter new Bill Date:")
+
+            elif choice=="2":
+                b["Consultation Fee"]=float(input("Enter new Consultation Fee:"))
+
+            elif choice=="3":
+                b["Medicine Fee"]=float(input("Enter new Medicine Fee:"))
+
+            elif choice=="4":
+                b["Other Charges"]=float(input("Enter new Other Charges:"))
+
+            elif choice=="5":
+                b["Payment Status"]=input("Enter new Payment Status (Paid/Pending):")
+
+            else:
+                print("Invalid choice")
+                return
+
+            b["Total Fee"]=(b["Consultation Fee"]+b["Medicine Fee"]+b["Other Charges"])
+            print("Bill updated successfully!")
+            break
+
+    if not found:
+        print("Bill does not exist!")
+
 def delete_bill():
     b_id=int(input("Enter Bill ID:"))
     found=False
@@ -486,7 +530,7 @@ def billing_menu():
         elif choice=="3":
             search_bill()
         elif choice=="4":
-            print("update_bill()")
+            update_bill()
         elif choice=="5":
             delete_bill()
         elif choice=="6":
