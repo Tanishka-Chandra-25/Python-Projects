@@ -453,6 +453,20 @@ def search_bill():
     if not found:
         print("Bill does not exist")
 
+def delete_bill():
+    b_id=int(input("Enter Bill ID:"))
+    found=False
+
+    for b in bills:
+        if b_id==b["Bill ID"]:
+            found=True
+            bills.remove(b)
+            print("Bill deleted successfully")
+            break
+
+    if not found:
+        print("Bill does not exist")
+
 def billing_menu():
     while True:
         print("Billing Management")
@@ -474,7 +488,7 @@ def billing_menu():
         elif choice=="4":
             print("update_bill()")
         elif choice=="5":
-            print("delete_bill()")
+            delete_bill()
         elif choice=="6":
             break
         else:
