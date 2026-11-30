@@ -25,7 +25,7 @@ while True:
         billing_menu()
 
     elif choice==5:  
-        print("Medicine Inventory selected")  
+        medicine_menu()
 
     elif choice==6:  
         print("Hospital Reports selected")  
@@ -538,3 +538,41 @@ def billing_menu():
         else:
             print("Invalid choice")
             
+
+
+def medicine_menu():
+    while True:
+        print("Medicine Inventory Management")
+        print("1. Add Medicine")
+        print("2. View Medicines")
+        print("3. Search Medicine")
+        print("4. Update Medicine")
+        print("5. Delete Medicine")
+        print("6. Low Stock Alert")
+        print("7. Back to Main Menu")
+
+        choice=input("Enter your choice:")
+
+        if choice=="1":
+            add_medicine()
+
+        elif choice=="2":
+            view_medicine()
+
+        elif choice=="3":
+            search_medicine()
+
+        elif choice=="4":
+            update_medicine()
+
+        elif choice=="5":
+            delete_medicine()
+
+        elif choice=="6":
+            low_stock()
+
+        elif choice=="7":
+            break
+
+        else:
+            print("Invalid choice")
