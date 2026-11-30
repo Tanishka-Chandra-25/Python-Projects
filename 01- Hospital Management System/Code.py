@@ -537,6 +537,144 @@ def billing_menu():
             break
         else:
             print("Invalid choice")
+
+
+medicines=[]
+
+def add_medicine():
+    med_id=int(input("Enter Medicine ID:"))
+
+    exists=False
+    for m in medicines:
+        if m["Medicine ID"]==med_id:
+            exists=True
+            break
+
+    if exists:
+        print("Medicine already exists")
+        return
+
+    name=input("Enter Medicine Name:")
+    category=input("Enter Medicine Category:")
+    quantity=int(input("Enter Quantity:"))
+    price=float(input("Enter Price per unit:"))
+    expiry=input("Enter Expiry Date (DD-MM-YYYY):")
+
+    medicine={
+        "Medicine ID":med_id,
+        "Medicine Name":name,
+        "Category":category,
+        "Quantity":quantity,
+        "Price":price,
+        "Expiry Date":expiry
+    }
+
+    medicines.append(medicine)
+    print("Medicine added successfully")
+    
+
+def view_medicine():
+    if not medicines:
+        print("No medicines found")
+        return
+
+    for m in medicines:
+        print("Medicine ID:",m["Medicine ID"])
+        print("Medicine Name:",m["Medicine Name"])
+        print("Category:",m["Category"])
+        print("Quantity:",m["Quantity"])
+        print("Price:",m["Price"])
+        print("Expiry Date:",m["Expiry Date"])
+
+
+def search_medicine():
+    med_id=int(input("Enter Medicine ID:"))
+    found=False
+
+    for m in medicines:
+        if med_id==m["Medicine ID"]:
+            found=True
+
+            print("Medicine ID:",m["Medicine ID"])
+            print("Medicine Name:",m["Medicine Name"])
+            print("Category:",m["Category"])
+            print("Quantity:",m["Quantity"])
+            print("Price:",m["Price"])
+            print("Expiry Date:",m["Expiry Date"])
+            break
+
+    if not found:
+        print("Medicine does not exist")
+
+
+def update_medicine():
+    med_id=int(input("Enter Medicine ID:"))
+    found=False
+
+    for m in medicines:
+        if med_id==m["Medicine ID"]:
+            found=True
+
+            print("What do you want to update")
+            print("1. Medicine Name")
+            print("2. Category")
+            print("3. Quantity")
+            print("4. Price")
+            print("5. Expiry Date")
+
+            choice=input("Enter your choice:")
+
+            if choice=="1":
+                m["Medicine Name"]=input("Enter new Medicine Name:")
+
+            elif choice=="2":
+                m["Category"]=input("Enter new Category:")
+
+            elif choice=="3":
+                m["Quantity"]=int(input("Enter new Quantity:"))
+
+            elif choice=="4":
+                m["Price"]=float(input("Enter new Price:"))
+
+            elif choice=="5":
+                m["Expiry Date"]=input("Enter new Expiry Date:")
+
+            else:
+                print("Invalid choice")
+                return
+
+            print("Medicine updated successfully")
+            break
+
+    if not found:
+        print("Medicine does not exist")
+
+
+def delete_medicine():
+    med_id=int(input("Enter Medicine ID:"))
+    found = False
+
+    for m in medicines:
+        if med_id==m["Medicine ID"]:
+            found=True
+            medicines.remove(m)
+            print("Medicine deleted successfully")
+            break
+
+    if not found:
+        print("Medicine does not exist")
+
+
+def low_stock():
+    found=False
+
+    for m in medicines:
+        if m["Quantity"]<=10:
+            found=True
+            print(m["Medicine Name"],"- Stock:",m["Quantity"])
+
+    if not found:
+        print("No medicines with low stock")
             
 
 
