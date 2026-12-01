@@ -28,7 +28,7 @@ while True:
         medicine_menu()
 
     elif choice==6:  
-        print("Hospital Reports selected")  
+        hospital_reports_menu()
 
     elif choice==7:  
         print("Thank You for visiting")  
@@ -714,3 +714,103 @@ def medicine_menu():
 
         else:
             print("Invalid choice")
+
+
+
+def total_patients():
+    print("Total Patients:",len(patients))
+
+
+def total_doctors():
+    print("Total Doctors:",len(doctors))
+
+
+def total_appointments():
+    print("Total Appointments:",len(appointments))
+
+
+def billing_report():
+    if not bills:
+        print("No billing records found")
+        return
+
+    total_revenue=0
+
+    for b in bills:
+        total_revenue+=b["Total Fee"]
+
+    print("Total Bills:",len(bills))
+    print("Total Revenue:",total_revenue)
+
+
+def pending_payments():
+    found=False
+
+    for b in bills:
+        if b["Payment Status"].lower()=="pending":
+            found=True
+            print("\nBill ID:",b["Bill ID"])
+            print("Patient ID:",b["Patient ID"])
+            print("Amount Due:",b["Total Fee"])
+
+    if not found:
+        print("No pending payments")
+
+
+def medicine_stock_report():
+    if not medicines:
+        print("No medicines found")
+        return
+
+    print("Medicine Stock Report")
+
+    for m in medicines:
+        print("Medicine:",m["Medicine Name"])
+        print("Quantity:",m["Quantity"])
+
+
+def low_stock_report():
+    found=False
+
+    for m in medicines:
+        if m["Quantity"]<=10:
+            found=True
+            print(m["Medicine Name"],"- Stock:",m["Quantity"])
+
+    if not found:
+        print("No medicines with low stock")
+
+
+def hospital_reports_menu():
+    while True:
+        print("Hospital Reports")
+        print("1. Total Patients")
+        print("2. Total Doctors")
+        print("3. Total Appointments")
+        print("4. Billing Report")
+        print("5. Pending Payments")
+        print("6. Medicine Stock Report")
+        print("7. Low Stock Report")
+        print("8. Back to Main Menu")
+
+        choice=input("Enter your choice:")
+
+        if choice=="1":
+            total_patients()
+        elif choice=="2":
+            total_doctors()
+        elif choice=="3":
+            total_appointments()
+        elif choice=="4":
+            billing_report()
+        elif choice=="5":
+            pending_payments()
+        elif choice=="6":
+            medicine_stock_report()
+        elif choice=="7":
+            low_stock_report()
+        elif choice=="8":
+            break
+        else:
+            print("Invalid choice")
+
