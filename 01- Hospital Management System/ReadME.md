@@ -76,13 +76,13 @@ A console-based Hospital Management System developed using Python. This project 
 
 1. Clone this repository:
    
-   git clone <>
+   git clone <https://github.com/Tanishka-Chandra-25/Python-Projects/tree/main/01-%20Hospital%20Management%20System>
 
 2. Open the project folder in Visual Studio Code.
 
 3. Run the Python file:
    
-   python main.py
+   python code.py
 
 4. Follow the instructions displayed in the console menu.
 
