@@ -7,30 +7,41 @@ light_on = False
 
 # Each pair is one check: (PIR reading, mmWave reading)
 sensor_checks = [
-    (False, False),
-    (True, False),
-    (True, True),
-    (True, True),
+    (False, False, True),
+    (True, False, False),
+    (True, True, False),
+    (True, True, True),
 ]
 
 # Process each sensor check
-for pir_detected, mmwave_detected in sensor_checks:
+for pir_detected, mmwave_detected, room_is_bright in sensor_checks:
     presence_detected = pir_detected or mmwave_detected
 
+    # Make the lighting decision
+    if room_is_bright:
+        light_on = False
+    elif presence_detected:
+        light_on = True
+
+    # Count consecutive presence readings
     if presence_detected:
         presence_count += 1
     else:
         presence_count = 0
 
+    # Confirm occupancy after 3 consecutive presence readings
     if presence_count >= 3:
         occupied_status = True
         seconds_without_confirmed_presence = 0
     elif occupied_status and not presence_detected and presence_count == 0:
         seconds_without_confirmed_presence += 1
 
+    # Make the room vacant when its delay expires
     if (
         occupied_status
         and seconds_without_confirmed_presence >= vacancy_delay
     ):
         occupied_status = False
         light_on = False
+
+    print("Occupied:", occupied_status, "| Light on:", light_on)
