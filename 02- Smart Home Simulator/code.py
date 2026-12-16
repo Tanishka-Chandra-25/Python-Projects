@@ -1,3 +1,5 @@
+import time
+
 # Initial room state
 occupied_status = False
 presence_count = 0
@@ -7,11 +9,13 @@ light_on = False
 
 # Each pair is one check: (PIR reading, mmWave reading)
 sensor_checks = [
+    (False, False, False),
     (False, False, True),
     (True, False, False),
     (True, True, False),
     (True, True, True),
 ]
+sensor_checks += [(False, False, False)] * vacancy_delay
 
 # Process each sensor check
 for pir_detected, mmwave_detected, room_is_bright in sensor_checks:
@@ -45,3 +49,12 @@ for pir_detected, mmwave_detected, room_is_bright in sensor_checks:
         light_on = False
 
     print("Occupied:", occupied_status, "| Light on:", light_on)
+
+    print(
+    "Occupied:", occupied_status,
+    "| Presence count:", presence_count,
+    "| Vacancy timer:", seconds_without_confirmed_presence,
+    "| Light on:", light_on
+    )
+
+    time.sleep(1)
