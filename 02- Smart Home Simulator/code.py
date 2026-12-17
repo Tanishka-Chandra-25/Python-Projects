@@ -51,8 +51,10 @@ for pir_detected, mmwave_detected, room_is_bright in sensor_checks:
     print("Occupied:", occupied_status, "| Light on:", light_on)
 
     print(
-    "Occupied:", occupied_status,
-    "| Presence count:", presence_count,
+    "PIR:", pir_detected,
+    "| mmWave:", mmwave_detected,
+    "| Bright:", room_is_bright,
+    "| Occupied:", occupied_status,
     "| Vacancy timer:", seconds_without_confirmed_presence,
     "| Light on:", light_on
     )
