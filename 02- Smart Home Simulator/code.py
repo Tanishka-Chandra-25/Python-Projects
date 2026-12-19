@@ -1,10 +1,20 @@
 import time
-
+room_settings = rooms = {
+    "Study": {
+        "vacancy_delay": 20
+    },
+    "Hallway": {
+        "vacancy_delay": 5
+    },
+    "Bedroom": {
+        "vacancy_delay": 30
+    }
+}
 # Initial room state
 occupied_status = False
 presence_count = 0
 seconds_without_confirmed_presence = 0
-vacancy_delay = 20
+vacancy_delay = room_settings["vacancy_delay"]
 light_on = False
 
 # Each pair is one check: (PIR reading, mmWave reading)
@@ -47,8 +57,6 @@ for pir_detected, mmwave_detected, room_is_bright in sensor_checks:
     ):
         occupied_status = False
         light_on = False
-
-    print("Occupied:", occupied_status, "| Light on:", light_on)
 
     print(
     "PIR:", pir_detected,
