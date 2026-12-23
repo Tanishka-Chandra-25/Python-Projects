@@ -15,7 +15,8 @@ for room_name in rooms:
         "occupied_status": False,
         "presence_count": 0,
         "seconds_without_confirmed_presence": 0,
-        "light_on": False
+        "light_on": False,
+        "fan_on": False
     }
 
 # Each reading contains PIR, mmWave, and room_is_bright
@@ -85,6 +86,15 @@ for check_number in range(len(sensor_checks["Study"])):
             room_state["light_on"] = True
         else:
             room_state["light_on"] = False
+
+        # Example temperature reading
+        temperature = 27
+
+        # Control the fan
+        if temperature >= 28:
+            room_state["fan_on"] = True
+        elif temperature <= 26:
+            room_state["fan_on"] = False
 
         print(
             current_room,
