@@ -1,70 +1,100 @@
 import time
-room_settings = rooms = {
-    "Study": {
-        "vacancy_delay": 20
-    },
-    "Hallway": {
-        "vacancy_delay": 5
-    },
-    "Bedroom": {
-        "vacancy_delay": 30
-    }
+
+# Room settings (vacancy delays in seconds)
+rooms = {
+    "Study": {"vacancy_delay": 20},
+    "Hallway": {"vacancy_delay": 5},
+    "Bedroom": {"vacancy_delay": 30}
 }
-# Initial room state
-occupied_status = False
-presence_count = 0
-seconds_without_confirmed_presence = 0
-vacancy_delay = room_settings["vacancy_delay"]
-light_on = False
 
-# Each pair is one check: (PIR reading, mmWave reading)
-sensor_checks = [
-    (False, False, False),
-    (False, False, True),
-    (True, False, False),
-    (True, True, False),
-    (True, True, True),
-]
-sensor_checks += [(False, False, False)] * vacancy_delay
+# Each room gets its own state
+room_states = {}
 
-# Process each sensor check
-for pir_detected, mmwave_detected, room_is_bright in sensor_checks:
-    presence_detected = pir_detected or mmwave_detected
+for room_name in rooms:
+    room_states[room_name] = {
+        "occupied_status": False,
+        "presence_count": 0,
+        "seconds_without_confirmed_presence": 0,
+        "light_on": False
+    }
 
-    # Make the lighting decision
-    if room_is_bright:
-        light_on = False
-    elif presence_detected:
-        light_on = True
+# Each reading contains PIR, mmWave, and room_is_bright
+# Each room starts with the same number of checks
+sensor_checks = {
+    "Study": [
+        (False, False, False),
+        (False, False, True),
+        (True, False, False),
+        (True, True, False),
+        (True, True, True)
+    ],
+    "Hallway": [
+        (False, False, True),
+        (False, False, True),
+        (True, False, False),
+        (False, True, False),
+        (False, True, False)
+    ],
+    "Bedroom": [
+        (False, False, False),
+        (False, False, False),
+        (False, False, False),
+        (False, False, False),
+        (False, False, False)
+    ]
+}
 
-    # Count consecutive presence readings
-    if presence_detected:
-        presence_count += 1
-    else:
-        presence_count = 0
+# Add enough no-presence checks for the longest vacancy delay
+longest_delay = max(settings["vacancy_delay"] for settings in rooms.values())
 
-    # Confirm occupancy after 3 consecutive presence readings
-    if presence_count >= 3:
-        occupied_status = True
-        seconds_without_confirmed_presence = 0
-    elif occupied_status and not presence_detected and presence_count == 0:
-        seconds_without_confirmed_presence += 1
+for room_name in rooms:
+    sensor_checks[room_name] += [(False, False, False)] * longest_delay
 
-    # Make the room vacant when its delay expires
-    if (
-        occupied_status
-        and seconds_without_confirmed_presence >= vacancy_delay
-    ):
-        occupied_status = False
-        light_on = False
+# Process all rooms once per simulated second
+for check_number in range(len(sensor_checks["Study"])):
+    for current_room in rooms:
+        room_state = room_states[current_room]
+        vacancy_delay = rooms[current_room]["vacancy_delay"]
 
-    print(
-    "PIR:", pir_detected,
-    "| mmWave:", mmwave_detected,
-    "| Bright:", room_is_bright,
-    "| Occupied:", occupied_status,
-    "| Vacancy timer:", seconds_without_confirmed_presence,
-    "| Light on:", light_on
-    )
+        pir_detected, mmwave_detected, room_is_bright = (
+            sensor_checks[current_room][check_number]
+        )
+        presence_detected = pir_detected or mmwave_detected
+
+        if presence_detected:
+            room_state["presence_count"] += 1
+        else:
+            room_state["presence_count"] = 0
+
+        if room_state["presence_count"] >= 3:
+            room_state["occupied_status"] = True
+            room_state["seconds_without_confirmed_presence"] = 0
+        elif room_state["occupied_status"] and not presence_detected:
+            room_state["seconds_without_confirmed_presence"] += 1
+
+        if (
+            room_state["occupied_status"]
+            and room_state["presence_count"] == 0
+            and room_state["seconds_without_confirmed_presence"] >= vacancy_delay
+        ):
+            room_state["occupied_status"] = False
+
+        if room_is_bright:
+            room_state["light_on"] = False
+        elif presence_detected or room_state["occupied_status"]:
+            room_state["light_on"] = True
+        else:
+            room_state["light_on"] = False
+
+        print(
+            current_room,
+            "| PIR:", pir_detected,
+            "| mmWave:", mmwave_detected,
+            "| Bright:", room_is_bright,
+            "| Presence count:", room_state["presence_count"],
+            "| Occupied:", room_state["occupied_status"],
+            "| Vacancy timer:", room_state["seconds_without_confirmed_presence"],
+            "| Light on:", room_state["light_on"]
+        )
 
     time.sleep(1)
