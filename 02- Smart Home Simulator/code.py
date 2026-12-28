@@ -45,11 +45,19 @@ sensor_checks = {
     ]
 }
 
+temperature_readings = {
+    "Study": [25, 29, 27, 26],
+    "Hallway": [24, 28, 27, 25],
+    "Bedroom": [26, 30, 27, 25]
+}
+
 # Add enough no-presence checks for the longest vacancy delay
 longest_delay = max(settings["vacancy_delay"] for settings in rooms.values())
 
 for room_name in rooms:
     sensor_checks[room_name] += [(False, False, False)] * longest_delay
+
+
 
 # Process all rooms once per simulated second
 for check_number in range(len(sensor_checks["Study"])):
@@ -61,6 +69,12 @@ for check_number in range(len(sensor_checks["Study"])):
             sensor_checks[current_room][check_number]
         )
         presence_detected = pir_detected or mmwave_detected
+         
+        #Readtemperature reading
+        if check_number < len(temperature_readings[current_room]):
+            temperature = temperature_readings[current_room][check_number]
+        else:
+            temperature = temperature_readings[current_room][-1]
 
         if presence_detected:
             room_state["presence_count"] += 1
@@ -104,7 +118,9 @@ for check_number in range(len(sensor_checks["Study"])):
             "| Presence count:", room_state["presence_count"],
             "| Occupied:", room_state["occupied_status"],
             "| Vacancy timer:", room_state["seconds_without_confirmed_presence"],
-            "| Light on:", room_state["light_on"]
+            "| Light on:", room_state["light_on"],
+            "| Temperature (C):", temperature,
+            "| Fan on:", room_state["fan_on"],
         )
 
     time.sleep(1)
