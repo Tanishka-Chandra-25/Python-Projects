@@ -101,8 +101,6 @@ for check_number in range(len(sensor_checks["Study"])):
         else:
             room_state["light_on"] = False
 
-        # Example temperature reading
-        temperature = 27
 
         # Control the fan
         if temperature >= 28:
