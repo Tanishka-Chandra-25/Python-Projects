@@ -2,9 +2,21 @@ import time
 
 # Room settings (vacancy delays in seconds)
 rooms = {
-    "Study": {"vacancy_delay": 20},
-    "Hallway": {"vacancy_delay": 5},
-    "Bedroom": {"vacancy_delay": 30}
+    "Study": {
+        "vacancy_delay": 20,
+        "light_power_w": 12,
+        "fan_power_w": 60
+    },
+    "Hallway": {
+        "vacancy_delay": 5,
+        "light_power_w": 12,
+        "fan_power_w": 60
+    },
+    "Bedroom": {
+        "vacancy_delay": 30,
+        "light_power_w": 12,
+        "fan_power_w": 60
+    }
 }
 
 # Each room gets its own state
@@ -108,6 +120,18 @@ for check_number in range(len(sensor_checks["Study"])):
         elif temperature <= 26:
             room_state["fan_on"] = False
 
+        light_power = rooms[current_room]["light_power_w"]
+        fan_power = rooms[current_room]["fan_power_w"]
+        current_power = 0
+
+        if room_state["light_on"]:
+            current_power += light_power
+
+        if room_state["fan_on"]:
+            current_power += fan_power
+
+
+
         print(
             current_room,
             "| PIR:", pir_detected,
@@ -119,6 +143,9 @@ for check_number in range(len(sensor_checks["Study"])):
             "| Light on:", room_state["light_on"],
             "| Temperature (C):", temperature,
             "| Fan on:", room_state["fan_on"],
+            "| Light Power (W):", light_power,
+            "| Fan Power (W):",fan_power, 
+            "| Current Power (W):", current_power, 
         )
 
     time.sleep(1)
